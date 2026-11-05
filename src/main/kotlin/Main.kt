@@ -1,9 +1,15 @@
 import utils.readNextInt
 import utils.readNextLine
 import model.User
+import persistence.JSONSerializer
 import service.UserService
+import service.EventService
+import service.SolveService
+import java.io.File
 
-val userService: UserService = UserService()
+val userService: UserService = UserService(JSONSerializer(File("users.json")))
+val eventService: EventService = EventService(JSONSerializer(File("events.json")))
+val solveService: SolveService = SolveService(JSONSerializer(File("solves.json")))
 
 fun loginMenu(): Int {
     print(""" 
