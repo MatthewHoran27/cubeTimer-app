@@ -8,13 +8,13 @@ import utils.readNextLine
 fun loginMenu(): Int {
     print(""" 
         > ----------------------------------
-        > |        CUBE TIMER APP          |
+        > CUBE TIMER APP 
         > ----------------------------------
-        > | LOGIN MENU                     |
-        > |    1) Sign in                  |
-        > |    2) Sign up                  |
+        > LOGIN MENU         
+        > 1) Sign in            
+        > 2) Sign up             
         > ----------------------------------
-        > |    0) Exit app                 |
+        > 0) Exit app           
         > ----------------------------------
         > """.trimMargin(">"))
     return readNextInt("==>> ")

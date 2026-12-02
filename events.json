@@ -10,6 +10,16 @@
     "scrambleLength": 21
   },
   {
+    "id": "3x3 Blindfolded",
+    "possibleMoves": [ "R", "R'", "R2", "L", "L'", "L2", "F", "F'", "F2", "B", "B'", "B2", "U", "U'", "U2", "D", "D'", "D2" ],
+    "scrambleLength": 21
+  },
+  {
+    "id": "3x3 One Handed",
+    "possibleMoves": [ "R", "R'", "R2", "L", "L'", "L2", "F", "F'", "F2", "B", "B'", "B2", "U", "U'", "U2", "D", "D'", "D2" ],
+    "scrambleLength": 21
+  },
+  {
     "id": "4x4",
     "possibleMoves": [
       "R", "R'", "R2", "L", "L'", "L2", "F", "F'", "F2", "B", "B'", "B2", "U", "U'", "U2", "D", "D'", "D2",

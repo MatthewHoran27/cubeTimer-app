@@ -10,13 +10,13 @@ val eventService: EventService = EventService(JSONSerializer(File("events.json")
 val solveService: SolveService = SolveService(JSONSerializer(File("solves.json")))
 
 fun main() {
-    preload()
+    load()
     runLoginMenu()
 }
 
 fun save() {
     try {
-        eventService.store()
+        eventService.load()
         solveService.store()
         userService.store()
     } catch (e: Exception) {
@@ -34,11 +34,4 @@ fun load() {
     }
 }
 
-fun preload() {
-    try {
-        eventService.load()
-    } catch (e: Exception) {
-        System.err.println("Error reading from file: $e")
-    }
-}
 
