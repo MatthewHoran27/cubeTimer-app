@@ -63,3 +63,39 @@ fun viewUserMenu(user: User): Int {
     return readNextInt("==>> ")
 }
 
+fun runViewAllUsersMenu(currentUser: User) {
+    var input: Int
+    do {
+        input = viewAllUsersMenu()
+        when (input) {
+            1 -> runViewUserByIdPrompt(currentUser)
+            2 -> runViewUserByUsernamePrompt(currentUser)
+            0 -> runMainMenu(currentUser)
+            else -> println("Invalid Option")
+        }
+    } while (input != 0)
+
+}
+
+fun viewAllUsersMenu(getUsers: () -> List<User> = userService::getUsers): Int {
+    val allUsers = getUsers()
+    println("----------------------------------")
+    println("| All Users                      |")
+    println("----------------------------------")
+    if (allUsers.isEmpty()) {
+        println("| No users found                 |")
+    } else {
+        allUsers.forEach { user ->
+            println("| ID: ${user.id} | ${user.username} (${user.country}) | Active: ${user.isActive}")
+        }
+    }
+    print("""
+        > ----------------------------------
+        > |    1) View user by ID          |
+        > |    2) View user by Username    |
+        > ----------------------------------
+        > |    0) Return to main menu      |
+        > ----------------------------------
+        > """.trimMargin(">"))
+    return readNextInt("==>> ")
+}

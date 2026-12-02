@@ -50,6 +50,7 @@ fun runMainMenu(currentUser: User) {
             1 -> runTimerMenu(currentUser)
             20 -> runViewUserByIdPrompt(currentUser)
             21 -> runViewUserByUsernamePrompt(currentUser)
+            22 -> runViewAllUsersMenu(currentUser)
             60 -> save()
             61 -> load()
             0 -> signOut(currentUser)
