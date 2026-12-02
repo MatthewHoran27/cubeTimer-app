@@ -102,9 +102,8 @@ fun signUp() {
     }
 }
 
-fun signOut() {
-    println("Signing out")
-    runLoginMenu()
+fun signOut(currentUser: User) {
+    println("Logging out ${currentUser.username}...")
 }
 
 fun mainMenu(currentUser: User): Int {
@@ -118,7 +117,7 @@ fun mainMenu(currentUser: User): Int {
         > |    2) Save                     |
         > |    3) Load                     |
         > ----------------------------------
-        > |    0) Exit                     |
+        > |    0) Sign Out                 |
         > ----------------------------------
         > """.trimMargin(">"))
     return readNextInt("==>> ")
@@ -132,8 +131,7 @@ fun runMainMenu(currentUser: User) {
             1 -> runTimerMenu(currentUser)
             2 -> save()
             3 -> load()
-            0 -> println("Logging out ${currentUser.username}...")
-            // 99 -> instantiate()
+            0 -> signOut(currentUser)
             else -> println("Invalid Option")
         }
     } while (input != 0)
@@ -205,9 +203,13 @@ fun runSolveMenu(currentUser: User, event: Event) {
 
 fun startCubeTimer(currentUser: User, event: Event) {
     val scramble = solveService.generateScramble(event)
+    val formattedScramble = scramble
+        .split(" ")
+        .chunked(21)
+        .joinToString("\n") { it.joinToString(" ") }
 
     println("\n--- ${event.id} SOLVE (${currentUser.username}) ---")
-    println("Scramble: $scramble\n")
+    println("Scramble:\n$formattedScramble\n")
     readNextLine("Press [ENTER] to START solve...")
 
     val isRunning = AtomicBoolean(true)
@@ -234,7 +236,7 @@ fun startCubeTimer(currentUser: User, event: Event) {
     println("\r ${event.id} solve complete: ${formatCubeTime(finalNanos)}          ")
 
     solveService.addSolve(
-        Solve (
+        Solve(
             id = 0,
             time = finalSeconds,
             eventRef = event.id,
@@ -258,11 +260,6 @@ fun formatCubeTime(nanos: Long): String {
     }
 }
 
-//fun instantiate() {
-//    eventService.instantiateEvents()
-//    solveService.instantiateSolve()
-//}
-
 fun save() {
     try {
         eventService.store()
@@ -283,6 +280,15 @@ fun load() {
     }
 }
 
+fun preload() {
+    try {
+        eventService.load()
+    } catch (e: Exception) {
+        System.err.println("Error reading from file: $e")
+    }
+}
+
 fun main() {
+    preload()
     runLoginMenu()
 }

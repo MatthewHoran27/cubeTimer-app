@@ -1,0 +1,46 @@
+[
+  {
+    "id": "2x2",
+    "possibleMoves": [ "R", "R'", "R2", "U", "U'", "U2", "F", "F'", "F2" ],
+    "scrambleLength": 9
+  },
+  {
+    "id": "3x3",
+    "possibleMoves": [ "R", "R'", "R2", "L", "L'", "L2", "F", "F'", "F2", "B", "B'", "B2", "U", "U'", "U2", "D", "D'", "D2" ],
+    "scrambleLength": 21
+  },
+  {
+    "id": "4x4",
+    "possibleMoves": [
+      "R", "R'", "R2", "L", "L'", "L2", "F", "F'", "F2", "B", "B'", "B2", "U", "U'", "U2", "D", "D'", "D2",
+      "Rw", "Rw'", "Rw2", "Fw", "Fw'", "Fw2", "Uw", "Uw'", "Uw2"
+    ],
+    "scrambleLength": 44
+  },
+  {
+    "id": "5x5",
+    "possibleMoves": [
+      "R", "R'", "R2", "L", "L'", "L2", "F", "F'", "F2", "B", "B'", "B2", "U", "U'", "U2", "D", "D'", "D2",
+      "Rw", "Rw'", "Rw2", "Lw", "Lw'", "Lw2", "Fw", "Fw'", "Fw2", "Bw", "Bw'", "Bw2", "Uw", "Uw'", "Uw2", "Dw", "Dw'", "Dw2"
+    ],
+    "scrambleLength": 60
+  },
+  {
+    "id": "6x6",
+    "possibleMoves": [
+      "R", "R'", "R2", "L", "L'", "L2", "F", "F'", "F2", "B", "B'", "B2", "U", "U'", "U2", "D", "D'", "D2",
+      "Rw", "Rw'", "Rw2", "Lw", "Lw'", "Lw2", "Fw", "Fw'", "Fw2", "Bw", "Bw'", "Bw2", "Uw", "Uw'", "Uw2", "Dw", "Dw'", "Dw2",
+      "3Rw", "3Rw'", "3Rw2", "3Fw", "3Fw'", "3Fw2", "3Uw", "3Uw'", "3Uw2"
+    ],
+    "scrambleLength": 80
+  },
+  {
+    "id": "7x7",
+    "possibleMoves": [
+      "R", "R'", "R2", "L", "L'", "L2", "F", "F'", "F2", "B", "B'", "B2", "U", "U'", "U2", "D", "D'", "D2",
+      "Rw", "Rw'", "Rw2", "Lw", "Lw'", "Lw2", "Fw", "Fw'", "Fw2", "Bw", "Bw'", "Bw2", "Uw", "Uw'", "Uw2", "Dw", "Dw'", "Dw2",
+      "3Rw", "3Rw'", "3Rw2", "3Lw", "3Lw'", "3Lw2", "3Fw", "3Fw'", "3Fw2", "3Bw", "3Bw'", "3Bw2", "3Uw", "3Uw'", "3Uw2", "3Dw", "3Dw'", "3Dw2"
+    ],
+    "scrambleLength": 100
+  }
+]
