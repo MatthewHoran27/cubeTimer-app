@@ -1,6 +1,7 @@
 package service
 
 import model.Solve
+import model.Event
 import persistence.Serializer
 
 class SolveService(serializerType: Serializer) {
@@ -38,5 +39,25 @@ class SolveService(serializerType: Serializer) {
 
     fun getSolves(): List<Solve> {
         return solves
+    }
+
+    fun generateScramble(event: Event): String {
+        val scramble = mutableListOf<String>()
+
+        for (i in 0 until event.scrambleLength) {
+            val lastBaseMove = scramble.lastOrNull()?.let { getBaseMove(it) }
+
+            val validMoves = event.possibleMoves.filter { move ->
+                getBaseMove(move) != lastBaseMove
+            }
+
+            scramble.add(validMoves.random())
+        }
+
+        return scramble.joinToString(" ")
+    }
+
+    private fun getBaseMove(move: String): String {
+        return move.trimEnd('\'', '2')
     }
 }
