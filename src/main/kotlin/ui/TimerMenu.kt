@@ -22,7 +22,6 @@ fun pickEventMenu(events: List<Event>): Int {
         println(" |   No events available!         |")
     } else {
         events.forEachIndexed { index, event ->
-            // Pads the event ID so the right border stays aligned
             println(" |    ${index + 1}) ${event.id.padEnd(25)}|")
         }
     }

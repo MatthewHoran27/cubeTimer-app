@@ -16,7 +16,6 @@ fun main() {
 
 fun save() {
     try {
-        eventService.store()
         solveService.store()
         userService.store()
     } catch (e: Exception) {
@@ -26,7 +25,6 @@ fun save() {
 
 fun load() {
     try {
-        eventService.load()
         solveService.load()
         userService.load()
     } catch (e: Exception) {
