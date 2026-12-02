@@ -17,13 +17,25 @@ fun runViewUserByIdPrompt(currentUser: User) {
     runViewUserMenu(user, currentUser)
 }
 
+fun runViewUserByUsernamePrompt(currentUser: User) {
+    val username = readNextLine("Enter username: ")
+    val user = userService.findUserByUsername(username)
+
+    if(user == null) {
+        println("User not found")
+        runViewUserByUsernamePrompt(currentUser)
+        return
+    }
+    runViewUserMenu(user, currentUser)
+}
+
 fun runViewUserMenu(user: User, currentUser: User) {
     var input: Int
     do {
         input = viewUserMenu(user)
         when (input) {
             1 -> runViewUserByIdPrompt(currentUser)
-//            2 -> runViewUserByUsernamePrompt(currentUser)
+            2 -> runViewUserByUsernamePrompt(currentUser)
 //            3 -> runViewAllUsersPrompt(currentUser)
             0 -> runMainMenu(currentUser)
             else -> println("Invalid Option")
