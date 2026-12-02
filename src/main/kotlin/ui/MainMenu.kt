@@ -8,35 +8,35 @@ import utils.readNextInt
 fun mainMenu(currentUser: User): Int {
     print(""" 
         > ----------------------------------
-        > |        CUBE TIMER APP          |
+        > CUBE TIMER APP
         > ----------------------------------
-        >   Logged in as: ${currentUser.username}
+        > Logged in as: ${currentUser.username}
         > ----------------------------------
-        > |    1) Open timer               |    (Minor Fix)
+        > 1) Open timer                      
         > ----------------------------------
-        > |    10) View top 50 own solves  |    (WIP)
-        > |    11) View top 50 all solves  |    (WIP)
-        > |    12) View solve leaderboard  |    (WIP)
+        > 10) View top 50 own solves            (WIP)
+        > 11) View top 50 all solves            (WIP)
+        > 12) View solve leaderboard            (WIP)
         > ----------------------------------
-        > |    20) View user by ID         |
-        > |    21) View user by username   |
-        > |    22) View all users          |
+        > 20) View user by ID         
+        > 21) View user by username   
+        > 22) View all users          
         > ----------------------------------
-        > |    30) Update username         |    (WIP)
-        > |    31) Update passcode         |    (WIP)
-        > |    32) Update country          |    (WIP)
-        > |    33) Update retirement       |    (WIP)
+        > 30) Update username                   (WIP)
+        > 31) Update passcode                   (WIP)
+        > 32) Update country                    (WIP)
+        > 33) Update retirement                 (WIP)
         > ----------------------------------
-        > |    40) Delete solve            |    (WIP)
-        > |    41) Delete account          |    (WIP)
+        > 40) Delete solve                      (WIP)
+        > 41) Delete account                    (WIP)
         > ----------------------------------
-        > |    50) Solves report           |    (WIP)
-        > |    51) Users report            |    (WIP)
+        > 50) Solves report                     (WIP)
+        > 51) Users report                      (WIP)
         > ----------------------------------
-        > |    60) Save                    |
-        > |    61) Load                    |
+        > 60) Save                    
+        > 61) Load                    
         > ----------------------------------
-        > |    0) Sign Out                 |
+        > 0) Sign Out                 
         > ----------------------------------
         > """.trimMargin(">"))
     return readNextInt("==>> ")

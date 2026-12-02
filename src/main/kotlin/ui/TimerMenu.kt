@@ -15,7 +15,7 @@ import kotlin.concurrent.thread
 fun pickEventMenu(events: List<Event>): Int {
     println("""
         > ----------------------------------
-        > |          PICK EVENT            |
+        > PICK EVENT            
         > ----------------------------------""".trimMargin(">"))
 
     if (events.isEmpty()) {
@@ -28,7 +28,7 @@ fun pickEventMenu(events: List<Event>): Int {
 
     print("""
         > ----------------------------------
-        > |    0) Back                     |
+        > 0) Back 
         > ----------------------------------
         > """.trimMargin(">"))
 
@@ -53,11 +53,11 @@ fun runTimerMenu(currentUser: User) {
 fun solveMenu(event: Event): Int {
     print(""" 
         > ----------------------------------
-        > | Event: ${event.id.padEnd(26)}|
+        > Event:
         > ----------------------------------
-        > |    1) Start solve              |
+        > 1) Start solve           
         > ----------------------------------
-        > |    0) Back to Events           |
+        > 0) Back to Events      
         > ----------------------------------
         > """.trimMargin(">"))
     return readNextInt("==>> ")

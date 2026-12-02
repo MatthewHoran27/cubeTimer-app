@@ -46,18 +46,15 @@ fun runViewUserMenu(user: User, currentUser: User) {
 fun viewUserMenu(user: User): Int {
     print(""" 
         > ----------------------------------
-        > | ${user.username}'s Profile     |
+        > ${user.username}'s Profile     
         > ----------------------------------
-        > | ID: ${user.id}                 |
-        > | Username: ${user.username}     |
-        > | Country: ${user.country}       |
-        > | Activity: ${user.isActive}
+        > ID: ${user.id} | ${user.username} (${user.country}) | Active: ${user.isActive}
         > ----------------------------------
-        > |    1) View user by ID          |
-        > |    2) View user by Username    |
-        > |    3) View all users           |
+        >  1) View user by ID         
+        >  2) View user by Username    
+        >  3) View all users           
         > ----------------------------------
-        > |    0) Return to main menu      |
+        > 0) Return to main menu      
         > ----------------------------------
         > """.trimMargin(">"))
     return readNextInt("==>> ")
@@ -80,21 +77,21 @@ fun runViewAllUsersMenu(currentUser: User) {
 fun viewAllUsersMenu(getUsers: () -> List<User> = userService::getUsers): Int {
     val allUsers = getUsers()
     println("----------------------------------")
-    println("| All Users                      |")
+    println("All Users")
     println("----------------------------------")
     if (allUsers.isEmpty()) {
-        println("| No users found                 |")
+        println("No users found")
     } else {
         allUsers.forEach { user ->
-            println("| ID: ${user.id} | ${user.username} (${user.country}) | Active: ${user.isActive}")
+            println("ID: ${user.id} | ${user.username} (${user.country}) | Active: ${user.isActive}")
         }
     }
     print("""
         > ----------------------------------
-        > |    1) View user by ID          |
-        > |    2) View user by Username    |
+        > 1) View user by ID          
+        > 2) View user by Username    
         > ----------------------------------
-        > |    0) Return to main menu      |
+        > 0) Return to main menu     
         > ----------------------------------
         > """.trimMargin(">"))
     return readNextInt("==>> ")
