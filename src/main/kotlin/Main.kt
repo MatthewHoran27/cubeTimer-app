@@ -109,6 +109,8 @@ fun mainMenu(currentUser: User): Int {
         > ----------------------------------
         > | Logged in as: ${currentUser.username}
         > ----------------------------------
+        > |    1) Save                     |
+        > |    2) Load                     |
         > ----------------------------------
         > |    0) Log out                  |
         > ----------------------------------
@@ -121,10 +123,38 @@ fun runMainMenu(currentUser: User) {
     do {
         input = mainMenu(currentUser)
         when (input) {
+            1 -> save()
+            2 -> load()
+//            3 -> instantiate()
             0 -> signOut()
             else -> println("Invalid Option")
         }
     } while (input != 0)
+}
+
+//fun instantiate() {
+//    eventService.instantiateEvents()
+//    solveService.instantiateSolve()
+//}
+
+fun save() {
+    try {
+        eventService.store()
+        solveService.store()
+        userService.store()
+    } catch (e: Exception) {
+        System.err.println("Error writing to file: $e")
+    }
+}
+
+fun load() {
+    try {
+        eventService.load()
+        solveService.load()
+        userService.load()
+    } catch (e: Exception) {
+        System.err.println("Error reading from file: $e")
+    }
 }
 
 fun main() {
