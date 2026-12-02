@@ -210,6 +210,7 @@ fun startCubeTimer(currentUser: User, event: Event) {
 
     println("\n--- ${event.id} SOLVE (${currentUser.username}) ---")
     println("Scramble:\n$formattedScramble\n")
+    solveService.drawScramble(event, scramble)
     readNextLine("Press [ENTER] to START solve...")
 
     val isRunning = AtomicBoolean(true)

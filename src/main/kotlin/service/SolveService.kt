@@ -3,6 +3,7 @@ package service
 import model.Solve
 import model.Event
 import persistence.Serializer
+import utils.NxNCube
 
 class SolveService(serializerType: Serializer) {
     private var solves = ArrayList<Solve>()
@@ -46,5 +47,12 @@ class SolveService(serializerType: Serializer) {
 
     private fun getBaseMove(move: String): String {
         return move.trimEnd('\'', '2')
+    }
+
+    fun drawScramble(event: Event, scramble: String) {
+        val size = event.id.substringBefore("x").toIntOrNull() ?: return
+        val cube = NxNCube(size, event.possibleMoves)
+        cube.applyScramble(scramble)
+        cube.printToConsole()
     }
 }
