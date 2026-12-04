@@ -7,6 +7,7 @@ import model.User
 import solveService
 import utils.formatCubeTime
 import utils.readNextInt
+import userService
 
 /**
  * Displays a numbered menu of all available events from [eventService] and reads
@@ -23,15 +24,18 @@ fun selectEventMenu(): Event? {
     }
 
     while (true) {
-        println("\n----------------------------------")
-        println("SELECT EVENT")
-        println("----------------------------------")
+        println("""
+            > ----------------------------------
+            > SELECT EVENT
+            > ----------------------------------""".trimMargin(">"))
         events.forEachIndexed { index, event ->
-            println("${index + 1}) ${event.id}")
+            println(" ${index + 1}) ${event.id}")
         }
-        println("----------------------------------")
-        println("0) Exit")
-        println("----------------------------------")
+        print("""
+            > ----------------------------------
+            > 0) Exit
+            > ----------------------------------
+            > """.trimMargin(">"))
 
         val choice = readNextInt("==>> ")
         when {
@@ -120,12 +124,54 @@ fun runViewTop50OwnSolvesMenu(currentUser: User) {
         val sortedSolves = sortSolves(userEventSolves, input)
 
         if (sortedSolves != null) {
-            println("\n--- OWN SOLVES ($eventRef - Showing ${sortedSolves.size}) ---")
+            println("""
+                > ----------------------------------
+                > OWN SOLVES ($eventRef - Showing ${sortedSolves.size})
+                > ----------------------------------""".trimMargin(">"))
             sortedSolves.forEachIndexed { index, solve ->
                 val formattedTime = formatCubeTime((solve.time * 1_000_000_000).toLong())
-                println("${index + 1}. $formattedTime | Date: ${solve.dateCompleted} | Scramble: ${solve.scramble}")
+                println(" ${index + 1}) $formattedTime | Date: ${solve.dateCompleted} | Scramble: ${solve.scramble}")
             }
-            println("----------------------------------\n")
+            println(" ----------------------------------")
+        }
+    } while (input != 0)
+}
+
+/**
+ * Prompts the user to select an event via [selectEventMenu] and runs an interactive
+ * submenu to display up to 50 recorded solves across all users for that event,
+ * sorted by time or completion date.
+ */
+fun runViewTop50AllSolvesMenu() {
+    val selectedEvent = selectEventMenu() ?: return
+    val eventRef = selectedEvent.id
+
+    val eventSolves = solveService.getSolves()
+        .filter { it.eventRef.equals(eventRef, ignoreCase = true) }
+
+    if (eventSolves.isEmpty()) {
+        println("No solves recorded for $eventRef.")
+        return
+    }
+
+    var input: Int
+    do {
+        input = solveSortMenu("VIEW 50 ALL SOLVES ($eventRef)")
+        val sortedSolves = sortSolves(eventSolves, input)
+
+        if (sortedSolves != null) {
+            println("""
+                > ----------------------------------
+                > ALL SOLVES ($eventRef - Showing ${sortedSolves.size})
+                > ----------------------------------""".trimMargin(">"))
+            sortedSolves.forEachIndexed { index, solve ->
+                val user = userService.findUserById(solve.userRef)
+                val username = user?.username ?: "Unknown User"
+                val country = user?.country ?: "N/A"
+                val formattedTime = formatCubeTime((solve.time * 1_000_000_000).toLong())
+                println(" ${index + 1}) $formattedTime | $username ($country) | Date: ${solve.dateCompleted} | Scramble: ${solve.scramble}")
+            }
+            println(" ----------------------------------")
         }
     } while (input != 0)
 }
