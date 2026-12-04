@@ -23,9 +23,9 @@ fun mainMenu(currentUser: User): Int {
         > ----------------------------------
         > 1) Open timer                      
         > ----------------------------------
-        > 10) View top 50 own solves            (WIP)
-        > 11) View top 50 all solves            (WIP)
-        > 12) View solve leaderboard            (WIP)
+        > 10) View top 50 own solves            
+        > 11) View top 50 all solves            
+        > 12) View solve leaderboard          
         > ----------------------------------
         > 20) View user by ID         
         > 21) View user by username   
@@ -65,6 +65,12 @@ fun runMainMenu(currentUser: User) {
         input = mainMenu(currentUser)
         when (input) {
             1 -> runTimerMenu(currentUser)
+
+            10 -> runViewTop50OwnSolvesMenu(currentUser)
+
+            11 -> runViewTop50AllSolvesMenu()
+
+            12 -> runViewSolveLeaderboardMenu()
 
             20 -> runViewUserByIdPrompt(currentUser)
 
