@@ -175,3 +175,46 @@ fun runViewTop50AllSolvesMenu() {
         }
     } while (input != 0)
 }
+
+/**
+ * Prompts the user to select an event via [selectEventMenu], selects each user's single
+ * fastest (personal best) solve for that event (capped at the top 50), and runs an
+ * interactive submenu to sort and display the leaderboard entries.
+ */
+fun runViewSolveLeaderboardMenu() {
+    val selectedEvent = selectEventMenu() ?: return
+    val eventRef = selectedEvent.id
+
+    val personalBests = solveService.getSolves()
+        .filter { it.eventRef.equals(eventRef, ignoreCase = true) }
+        .groupBy { it.userRef }
+        .mapNotNull { (_, userSolves) -> userSolves.minByOrNull { it.time } }
+        .sortedBy { it.time }
+        .take(50)
+
+    if (personalBests.isEmpty()) {
+        println("No solves recorded for $eventRef leaderboard.")
+        return
+    }
+
+    var input: Int
+    do {
+        input = solveSortMenu("VIEW 50 SOLVES LEADERBOARD ($eventRef)")
+        val sortedLeaderboard = sortSolves(personalBests, input)
+
+        if (sortedLeaderboard != null) {
+            println("""
+                > ----------------------------------
+                > $eventRef LEADERBOARD (Showing ${sortedLeaderboard.size})
+                > ----------------------------------""".trimMargin(">"))
+            sortedLeaderboard.forEachIndexed { index, bestSolve ->
+                val user = userService.findUserById(bestSolve.userRef)
+                val username = user?.username ?: "Unknown User"
+                val country = user?.country ?: "N/A"
+                val formattedTime = formatCubeTime((bestSolve.time * 1_000_000_000).toLong())
+                println(" ${index + 1}) $username ($country) | PB: $formattedTime | Date: ${bestSolve.dateCompleted}")
+            }
+            println(" ----------------------------------")
+        }
+    } while (input != 0)
+}
