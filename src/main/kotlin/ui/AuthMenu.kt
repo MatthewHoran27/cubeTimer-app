@@ -93,4 +93,5 @@ fun signUp() {
 
 fun signOut(currentUser: User) {
     println("Logging out ${currentUser.username}...")
+    runLoginMenu()
 }
