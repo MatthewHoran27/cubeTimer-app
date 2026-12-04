@@ -9,7 +9,7 @@ import ui.runUpdateUsernameMenu
 fun runVerifyPasscode(currentUser: User, input: Int) {
     val passcode = readNextInt("Enter passcode: ")
 
-    if(currentUser.passcode == passcode) {
+    if (currentUser.passcode == passcode) {
         when (input) {
             1 -> runUpdateUsernameMenu(currentUser)
             2 -> runUpdatePasscodeMenu(currentUser)
@@ -19,9 +19,7 @@ fun runVerifyPasscode(currentUser: User, input: Int) {
             //6 -> runDeleteAccountMenu(currentUser) (WIP)
             else -> println("Invalid Option")
         }
-    }
-
-    if(currentUser.passcode != passcode) {
+    } else {
         println("Passcode does not match")
         runVerifyPasscode(currentUser, input)
     }
