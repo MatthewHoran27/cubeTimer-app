@@ -32,10 +32,11 @@ class UserService(
         users = array.toCollection(ArrayList())
     }
 
+    // @Throws(Exception::class)
+
     /**
      * Persists the current in-memory [users] list to storage using the configured [serializer].
      */
-    // @Throws(Exception::class)
     fun store() {
         serializer.write(users)
     }
