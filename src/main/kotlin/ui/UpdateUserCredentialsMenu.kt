@@ -2,6 +2,7 @@ package ui
 
 import model.User
 import userService
+import utils.readNextChar
 import utils.readNextInt
 import utils.readNextLine
 
@@ -89,5 +90,18 @@ fun runUpdateCountryMenu(currentUser: User) {
 
 
 fun runUpdateRetirementMenu(currentUser: User) {
+    val confirm = readNextChar("Confirm Retirement Status Update (y/n): ")
 
+    when (confirm) {
+        'y', 'Y' -> {
+            currentUser.isActive = !currentUser.isActive
+        }
+        'n', 'N' -> {
+            runMainMenu(currentUser)
+        }
+        else -> {
+            println("Invalid Option")
+            runUpdateRetirementMenu(currentUser)
+        }
+    }
 }
