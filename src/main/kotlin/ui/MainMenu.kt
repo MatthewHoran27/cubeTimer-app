@@ -24,7 +24,7 @@ fun mainMenu(currentUser: User): Int {
         > ----------------------------------
         > 30) Update username                   
         > 31) Update passcode                  
-        > 32) Update country                    (WIP)
+        > 32) Update country                 
         > 33) Update retirement                 (WIP)
         > ----------------------------------
         > 40) Delete solve                      (WIP)
@@ -53,6 +53,7 @@ fun runMainMenu(currentUser: User) {
             22 -> runViewAllUsersMenu(currentUser)
             30 -> runVerifyPassword(currentUser, 1)
             31 -> runVerifyPassword(currentUser, 2)
+            32 -> runVerifyPassword(currentUser, 3)
             60 -> save()
             61 -> load()
             0 -> signOut(currentUser)

@@ -69,7 +69,22 @@ fun runUpdatePasscodeMenu(currentUser: User) {
 }
 
 fun runUpdateCountryMenu(currentUser: User) {
+    val country = readNextLine("Enter New Country: ")
 
+    if (country.isBlank()) {
+        println("Country cannot be empty.")
+        runUpdateCountryMenu(currentUser)
+    }
+
+    if (country == currentUser.country) {
+        println("Country cannot be same as current country.")
+        runUpdateCountryMenu(currentUser)
+    }
+
+    println("Updating country...")
+    currentUser.country = country
+    println("Country updated to ${currentUser.country}")
+    runMainMenu(currentUser)
 }
 
 
