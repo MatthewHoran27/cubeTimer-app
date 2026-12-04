@@ -1,0 +1,35 @@
+# CubeTimer App
+
+A Kotlin console application for speedcubing enthusiasts to time solves, generate scrambles with visual ASCII scramble previews, and manage cuber profiles with JSON persistence.
+
+## Features
+
+- **Speedcubing Timer & Scramble Tools**
+    - Interactive console solve timer.
+    - Standard Rubik's Cube scramble generator.
+    - Console-based draw scramble visualization to verify cube state before solving.
+- **User Profile Management**
+    - Create and view cuber profiles (search by ID, search by username, or list all users).
+    - Update user credentials and profile details, including username, passcode, country, and retirement status.
+- **Data Persistence**
+    - Automatic serialization and deserialization of user profiles and records to JSON files via Jackson.
+
+## Tech Stack
+
+- **Language:** Kotlin `2.4.10` (JVM Toolchain 25)
+- **Build Tool:** Gradle (Kotlin DSL)
+- **Serialization:** Jackson 3 (`jackson-databind`, `jackson-module-kotlin`, `jackson-dataformat-xml`)
+- **Logging:** `kotlin-logging-jvm` & SLF4J Simple
+- **Testing & Quality:** JUnit 5, JaCoCo (code coverage), Ktlint (`1.8.0`), Dokka (KDoc site generation)
+
+## Prerequisites
+
+- **JDK 25** (or compatible JDK configured for Gradle toolchain)
+- **Git**
+
+## Getting Started
+
+### 1. Clone the repository
+```bash
+git clone [https://github.com/MatthewHoran27/cubeTimer-app.git](https://github.com/MatthewHoran27/cubeTimer-app.git)
+cd cubeTimer-app
