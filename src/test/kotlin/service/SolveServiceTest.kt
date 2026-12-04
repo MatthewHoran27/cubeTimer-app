@@ -3,7 +3,9 @@ package service
 import model.Event
 import model.Solve
 import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -26,58 +28,79 @@ class SolveServiceTest {
     private val populatedTestFile = File("populated-solves-test.json")
 
     private val moves2x2 = listOf("R", "R'", "R2", "U", "U'", "U2", "F", "F'", "F2")
-    private val moves3x3 = listOf(
-        "R", "R'", "R2", "L", "L'", "L2",
-        "F", "F'", "F2", "B", "B'", "B2",
-        "U", "U'", "U2", "D", "D'", "D2"
-    )
+    private val moves3x3 =
+        listOf(
+            "R",
+            "R'",
+            "R2",
+            "L",
+            "L'",
+            "L2",
+            "F",
+            "F'",
+            "F2",
+            "B",
+            "B'",
+            "B2",
+            "U",
+            "U'",
+            "U2",
+            "D",
+            "D'",
+            "D2",
+        )
 
     private val event2x2 = Event("2x2", moves2x2, 9)
     private val event3x3 = Event("3x3", moves3x3, 21)
 
     @BeforeEach
     fun setUp() {
-        solve1 = Solve(
-            id = 0,
-            time = 1.322570649,
-            eventRef = "3x3",
-            userRef = 0,
-            scramble = "B' L D2 U D2 U' R2 B2 R2 L' U' L2 D2 L F' L' B' L D2 L2 R'",
-            dateCompleted = "2026-12-02"
-        )
-        solve2 = Solve(
-            id = 0,
-            time = 11.483920115,
-            eventRef = "3x3",
-            userRef = 0,
-            scramble = "F2 R' U2 L' B2 D2 R U2 F2 R D2 F' L D' B2 U L' F D2 R2 U' R2",
-            dateCompleted = "2026-12-02"
-        )
-        solve3 = Solve(
-            id = 0,
-            time = 3.418762094,
-            eventRef = "2x2",
-            userRef = 1,
-            scramble = "R' U2 F' R2 U F2 R' U' F2",
-            dateCompleted = "2026-12-02"
-        )
-        solve4 = Solve(
-            id = 0,
-            time = 15.872104552,
-            eventRef = "3x3 One Handed",
-            userRef = 1,
-            scramble = "U2 R2 B2 D' L2 U' F2 D2 B2 R2 D' B' L' U2 F R' D' B2 U' L2 F2 U2",
-            dateCompleted = "2026-12-01"
-        )
+        solve1 =
+            Solve(
+                id = 0,
+                time = 1.322570649,
+                eventRef = "3x3",
+                userRef = 0,
+                scramble = "B' L D2 U D2 U' R2 B2 R2 L' U' L2 D2 L F' L' B' L D2 L2 R'",
+                dateCompleted = "2026-12-02",
+            )
+        solve2 =
+            Solve(
+                id = 0,
+                time = 11.483920115,
+                eventRef = "3x3",
+                userRef = 0,
+                scramble = "F2 R' U2 L' B2 D2 R U2 F2 R D2 F' L D' B2 U L' F D2 R2 U' R2",
+                dateCompleted = "2026-12-02",
+            )
+        solve3 =
+            Solve(
+                id = 0,
+                time = 3.418762094,
+                eventRef = "2x2",
+                userRef = 1,
+                scramble = "R' U2 F' R2 U F2 R' U' F2",
+                dateCompleted = "2026-12-02",
+            )
+        solve4 =
+            Solve(
+                id = 0,
+                time = 15.872104552,
+                eventRef = "3x3 One Handed",
+                userRef = 1,
+                scramble = "U2 R2 B2 D' L2 U' F2 D2 B2 R2 D' B' L' U2 F R' D' B2 U' L2 F2 U2",
+                dateCompleted = "2026-12-01",
+            )
         // Not added in setUp — used for addSolve tests
-        solve5 = Solve(
-            id = 0,
-            time = 46.238910772,
-            eventRef = "4x4",
-            userRef = 2,
-            scramble = "R2 Uw2 F' Rw2 B' U2 Fw2 L2 D2 Rw2 U' F2",
-            dateCompleted = "2026-11-28"
-        )
+        solve5 =
+            Solve(
+                id = 0,
+                time = 46.238910772,
+                eventRef = "4x4",
+                userRef = 2,
+                scramble = "R2 Uw2 F' Rw2 B' U2 Fw2 L2 D2 Rw2 U' F2",
+                dateCompleted = "2026-11-28",
+            )
 
         emptySolveService = SolveService(JSONSerializer(emptyTestFile))
         populatedSolveService = SolveService(JSONSerializer(populatedTestFile))
@@ -182,7 +205,7 @@ class SolveServiceTest {
                     assertNotEquals(
                         prevBase,
                         currBase,
-                        "Consecutive moves '${moves[i - 1]}' and '${moves[i]}' share base face '$currBase'"
+                        "Consecutive moves '${moves[i - 1]}' and '${moves[i]}' share base face '$currBase'",
                     )
                 }
             }
