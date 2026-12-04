@@ -20,7 +20,7 @@ fun mainMenu(currentUser: User): Int {
         > ----------------------------------
         > 20) View user by ID         
         > 21) View user by username   
-        > 22) View all users                    (Minor Fix)
+        > 22) View all users                   
         > ----------------------------------
         > 30) Update username                   
         > 31) Update passcode                  
