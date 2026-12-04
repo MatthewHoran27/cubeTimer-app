@@ -13,32 +13,6 @@ fun readNextInt(prompt: String = ""): Int {
     }
 }
 
-fun readNextDouble(prompt: String = ""): Double {
-    while (true) {
-        print(prompt)
-
-        val value = readln().trim().toDoubleOrNull()
-        if (value != null) {
-            return value
-        }
-
-        println("Please enter a valid double.")
-    }
-}
-
-fun readNextFloat(prompt: String = ""): Float {
-    while (true) {
-        print(prompt)
-
-        val value = readln().trim().toFloatOrNull()
-        if (value != null) {
-            return value
-        }
-
-        println("Please enter a valid integer.")
-    }
-}
-
 fun readNextLine(prompt: String = ""): String {
     print(prompt)
     return readln()
