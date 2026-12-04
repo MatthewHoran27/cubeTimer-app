@@ -11,7 +11,7 @@ fun runVerifyPassword(currentUser: User, input: Int) {
     if(currentUser.passcode == passcode) {
         when (input) {
             1 -> runUpdateUsernameMenu(currentUser)
-            2 -> runUpdatePasswordMenu(currentUser)
+            2 -> runUpdatePasscodeMenu(currentUser)
             3 -> runUpdateCountryMenu(currentUser)
             4 -> runUpdateRetirementMenu(currentUser)
             else -> println("Invalid Option")
@@ -48,22 +48,31 @@ fun runUpdateUsernameMenu(currentUser: User) {
     runMainMenu(currentUser)
 }
 
-fun runUpdatePasswordMenu(currentUser: User) {
+fun runUpdatePasscodeMenu(currentUser: User) {
+    val passcode = readNextInt("Enter New Passcode: ")
+    val confirmPasscode = readNextInt("Confirm New Passcode: ")
 
+    if(passcode == confirmPasscode) {
+        if (passcode == currentUser.passcode) {
+            println("Passcode cannot be same as current passcode.")
+            runUpdatePasscodeMenu(currentUser)
+        }
+
+        println("Updating passcode...")
+        currentUser.passcode = passcode
+        println("Username updated")
+        runMainMenu(currentUser)
+    }
+
+    println("Passcode could not be confirmed.")
+    runUpdatePasscodeMenu(currentUser)
 }
 
 fun runUpdateCountryMenu(currentUser: User) {
 
 }
 
-fun updateCountryMenu(currentUser: User) {
-
-}
 
 fun runUpdateRetirementMenu(currentUser: User) {
-
-}
-
-fun updateRetirementMenu(currentUser: User) {
 
 }
