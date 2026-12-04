@@ -5,7 +5,6 @@ package persistence
  * deserializing them back into strongly typed instances.
  */
 interface Serializer {
-
     /**
      * Serializes and writes the given [obj] to the underlying storage medium.
      *

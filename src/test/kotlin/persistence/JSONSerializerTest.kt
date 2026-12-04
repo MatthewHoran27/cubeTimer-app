@@ -4,7 +4,10 @@ import model.Event
 import model.Solve
 import model.User
 import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertDoesNotThrow
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -74,11 +77,12 @@ class JSONSerializerTest {
 
         @Test
         fun `write and read preserves array of User objects`() {
-            val users = listOf(
-                User(0, "Matthew", 1234, "Ireland", true),
-                User(1, "John", 1234, "Spain", true),
-                User(2, "Timmy", 1234, "Japan", false)
-            )
+            val users =
+                listOf(
+                    User(0, "Matthew", 1234, "Ireland", true),
+                    User(1, "John", 1234, "Spain", true),
+                    User(2, "Timmy", 1234, "Japan", false),
+                )
 
             serializer.write(users)
             val loadedUsers = serializer.read(Array<User>::class.java).toList()
@@ -89,10 +93,11 @@ class JSONSerializerTest {
 
         @Test
         fun `write and read preserves array of Event objects including nested move lists`() {
-            val events = listOf(
-                Event("2x2", listOf("R", "R'", "R2", "U", "U'", "U2", "F", "F'", "F2"), 9),
-                Event("3x3", listOf("R", "R'", "R2", "L", "L'", "L2"), 21)
-            )
+            val events =
+                listOf(
+                    Event("2x2", listOf("R", "R'", "R2", "U", "U'", "U2", "F", "F'", "F2"), 9),
+                    Event("3x3", listOf("R", "R'", "R2", "L", "L'", "L2"), 21),
+                )
 
             serializer.write(events)
             val loadedEvents = serializer.read(Array<Event>::class.java).toList()
@@ -103,10 +108,11 @@ class JSONSerializerTest {
 
         @Test
         fun `write and read preserves array of Solve objects with floating point precision`() {
-            val solves = listOf(
-                Solve(0, 1.322570649, "3x3", 0, "B' L D2 U D2 U'", "2026-12-02"),
-                Solve(1, 11.483920115, "3x3", 0, "F2 R' U2 L' B2 D2", "2026-12-02")
-            )
+            val solves =
+                listOf(
+                    Solve(0, 1.322570649, "3x3", 0, "B' L D2 U D2 U'", "2026-12-02"),
+                    Solve(1, 11.483920115, "3x3", 0, "F2 R' U2 L' B2 D2", "2026-12-02"),
+                )
 
             serializer.write(solves)
             val loadedSolves = serializer.read(Array<Solve>::class.java).toList()

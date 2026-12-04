@@ -1,9 +1,9 @@
 package ui
 
 import model.User
-import utils.readNextLine
 import userService
 import utils.readNextInt
+import utils.readNextLine
 
 /**
  * Prompts the user to enter a numeric user ID and looks up the corresponding [User].
@@ -17,7 +17,7 @@ fun runViewUserByIdPrompt(currentUser: User) {
     val userId = readNextLine("Enter user ID: ")
     val user = userService.findUserById(userId.toInt())
 
-    if(user == null) {
+    if (user == null) {
         println("User not found")
         runViewUserByIdPrompt(currentUser)
         return
@@ -37,7 +37,7 @@ fun runViewUserByUsernamePrompt(currentUser: User) {
     val username = readNextLine("Enter username: ")
     val user = userService.findUserByUsername(username)
 
-    if(user == null) {
+    if (user == null) {
         println("User not found")
         runViewUserByUsernamePrompt(currentUser)
         return
@@ -52,7 +52,10 @@ fun runViewUserByUsernamePrompt(currentUser: User) {
  * @param user The [User] whose profile details are currently being displayed.
  * @param currentUser The currently authenticated [User] session.
  */
-fun runViewUserMenu(user: User, currentUser: User) {
+fun runViewUserMenu(
+    user: User,
+    currentUser: User,
+) {
     var input: Int
     do {
         input = viewUserMenu(user)
@@ -74,7 +77,8 @@ fun runViewUserMenu(user: User, currentUser: User) {
  * @return The integer menu option selected by the user.
  */
 fun viewUserMenu(user: User): Int {
-    print(""" 
+    print(
+        """ 
         > ----------------------------------
         > ${user.username}'s Profile     
         > ----------------------------------
@@ -86,7 +90,8 @@ fun viewUserMenu(user: User): Int {
         > ----------------------------------
         > 0) Return to main menu      
         > ----------------------------------
-        > """.trimMargin(">"))
+        > """.trimMargin(">"),
+    )
     return readNextInt("==>> ")
 }
 
@@ -107,7 +112,6 @@ fun runViewAllUsersMenu(currentUser: User) {
             else -> println("Invalid Option")
         }
     } while (input != 0)
-
 }
 
 /**
@@ -130,13 +134,15 @@ fun viewAllUsersMenu(getUsers: () -> List<User> = userService::getUsers): Int {
             println("ID: ${user.id} | ${user.username} (${user.country}) | Active: ${user.isActive}")
         }
     }
-    print("""
+    print(
+        """
         > ----------------------------------
         > 1) View user by ID          
         > 2) View user by Username    
         > ----------------------------------
         > 0) Return to main menu     
         > ----------------------------------
-        > """.trimMargin(">"))
+        > """.trimMargin(">"),
+    )
     return readNextInt("==>> ")
 }

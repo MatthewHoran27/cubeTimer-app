@@ -10,12 +10,15 @@ import java.io.File
  *
  * @property file The target [File] used for reading from and writing JSON data to disk.
  */
-class JSONSerializer(private val file: File) : Serializer {
-
+class JSONSerializer(
+    private val file: File,
+) : Serializer {
     // Bug fixed: Using Jackson 3's Builder pattern instead of the removed registerModule()
-    private val mapper = JsonMapper.builder()
-        .addModule(kotlinModule())
-        .build()
+    private val mapper =
+        JsonMapper
+            .builder()
+            .addModule(kotlinModule())
+            .build()
 
     /**
      * Serializes the given [obj] into a pretty-printed JSON string and writes it to [file].
@@ -33,7 +36,5 @@ class JSONSerializer(private val file: File) : Serializer {
      * @param classType The [Class] representing the expected return type [T].
      * @return The deserialized instance of type [T].
      */
-    override fun <T> read(classType: Class<T>): T {
-        return mapper.readValue(file, classType)
-    }
+    override fun <T> read(classType: Class<T>): T = mapper.readValue(file, classType)
 }

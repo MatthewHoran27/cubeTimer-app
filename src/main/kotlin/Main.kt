@@ -1,9 +1,9 @@
 import persistence.JSONSerializer
-import service.UserService
 import service.EventService
 import service.SolveService
-import java.io.File
+import service.UserService
 import ui.runLoginMenu
+import java.io.File
 
 /** Global [UserService] instance backed by `users.json`. */
 val userService: UserService = UserService(JSONSerializer(File("users.json")))

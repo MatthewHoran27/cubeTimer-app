@@ -1,11 +1,11 @@
 package ui
 
 import eventService
-import utils.formatCubeTime
 import model.Event
 import model.Solve
 import model.User
 import solveService
+import utils.formatCubeTime
 import utils.readNextInt
 import utils.readNextLine
 import java.time.LocalDate
@@ -19,10 +19,12 @@ import kotlin.concurrent.thread
  * @return The integer menu option entered by the user (`1..events.size` for an event, or `0` to go back).
  */
 fun pickEventMenu(events: List<Event>): Int {
-    println("""
+    println(
+        """
         > ----------------------------------
         > PICK EVENT            
-        > ----------------------------------""".trimMargin(">"))
+        > ----------------------------------""".trimMargin(">"),
+    )
 
     if (events.isEmpty()) {
         println(" |   No events available!         |")
@@ -32,11 +34,13 @@ fun pickEventMenu(events: List<Event>): Int {
         }
     }
 
-    print("""
+    print(
+        """
         > ----------------------------------
         > 0) Back 
         > ----------------------------------
-        > """.trimMargin(">"))
+        > """.trimMargin(">"),
+    )
 
     return readNextInt("==>> ")
 }
@@ -69,7 +73,8 @@ fun runTimerMenu(currentUser: User) {
  * @return The integer menu option selected by the user.
  */
 fun solveMenu(event: Event): Int {
-    print(""" 
+    print(
+        """ 
         > ----------------------------------
         > Event:
         > ----------------------------------
@@ -77,7 +82,8 @@ fun solveMenu(event: Event): Int {
         > ----------------------------------
         > 0) Back to Events      
         > ----------------------------------
-        > """.trimMargin(">"))
+        > """.trimMargin(">"),
+    )
     return readNextInt("==>> ")
 }
 
@@ -88,7 +94,10 @@ fun solveMenu(event: Event): Int {
  * @param currentUser The currently authenticated [User].
  * @param event The [Event] for which solves are being performed.
  */
-fun runSolveMenu(currentUser: User, event: Event) {
+fun runSolveMenu(
+    currentUser: User,
+    event: Event,
+) {
     var input: Int
     do {
         input = solveMenu(event)
@@ -110,12 +119,16 @@ fun runSolveMenu(currentUser: User, event: Event) {
  * @param currentUser The [User] performing the solve.
  * @param event The [Event] being solved.
  */
-fun startCubeTimer(currentUser: User, event: Event) {
+fun startCubeTimer(
+    currentUser: User,
+    event: Event,
+) {
     val scramble = solveService.generateScramble(event)
-    val formattedScramble = scramble
-        .split(" ")
-        .chunked(21)
-        .joinToString("\n") { it.joinToString(" ") }
+    val formattedScramble =
+        scramble
+            .split(" ")
+            .chunked(21)
+            .joinToString("\n") { it.joinToString(" ") }
 
     println("\n--- ${event.id} SOLVE (${currentUser.username}) ---")
     println("Scramble:\n$formattedScramble\n")
@@ -127,14 +140,15 @@ fun startCubeTimer(currentUser: User, event: Event) {
 
     println("Press [ENTER] to STOP solve... ")
 
-    val displayThread = thread(isDaemon = true) {
-        while (isRunning.get()) {
-            val elapsedNanos = System.nanoTime() - startTime
-            print("\rTime: ${formatCubeTime(elapsedNanos)}   ")
-            System.out.flush()
-            Thread.sleep(10)
+    val displayThread =
+        thread(isDaemon = true) {
+            while (isRunning.get()) {
+                val elapsedNanos = System.nanoTime() - startTime
+                print("\rTime: ${formatCubeTime(elapsedNanos)}   ")
+                System.out.flush()
+                Thread.sleep(10)
+            }
         }
-    }
 
     readlnOrNull()
     val endTime = System.nanoTime()
@@ -152,7 +166,7 @@ fun startCubeTimer(currentUser: User, event: Event) {
             eventRef = event.id,
             userRef = currentUser.id,
             scramble = scramble,
-            dateCompleted = LocalDate.now().toString()
-        )
+            dateCompleted = LocalDate.now().toString(),
+        ),
     )
 }

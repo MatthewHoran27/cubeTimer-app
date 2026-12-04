@@ -54,7 +54,7 @@ fun runUpdatePasscodeMenu(currentUser: User) {
     val passcode = readNextInt("Enter New Passcode: ")
     val confirmPasscode = readNextInt("Confirm New Passcode: ")
 
-    if(passcode == confirmPasscode) {
+    if (passcode == confirmPasscode) {
         if (passcode == currentUser.passcode) {
             println("Passcode cannot be same as current passcode.")
             runUpdatePasscodeMenu(currentUser)
@@ -116,9 +116,11 @@ fun runUpdateRetirementMenu(currentUser: User) {
         'y', 'Y' -> {
             currentUser.isActive = !currentUser.isActive
         }
+
         'n', 'N' -> {
             runMainMenu(currentUser)
         }
+
         else -> {
             println("Invalid Option")
             runUpdateRetirementMenu(currentUser)

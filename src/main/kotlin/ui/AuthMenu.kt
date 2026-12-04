@@ -11,7 +11,8 @@ import utils.readNextLine
  * @return The integer menu option chosen by the user.
  */
 fun loginMenu(): Int {
-    print(""" 
+    print(
+        """ 
         > ----------------------------------
         > CUBE TIMER APP 
         > ----------------------------------
@@ -21,7 +22,8 @@ fun loginMenu(): Int {
         > ----------------------------------
         > 0) Exit app           
         > ----------------------------------
-        > """.trimMargin(">"))
+        > """.trimMargin(">"),
+    )
     return readNextInt("==>> ")
 }
 

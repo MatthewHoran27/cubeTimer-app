@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 
 class TimeFormatterTest {
-
     @Nested
     inner class SubMinuteFormatting {
         @Test

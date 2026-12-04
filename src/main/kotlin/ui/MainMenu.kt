@@ -14,7 +14,8 @@ import utils.runVerifyPasscode
  * @return The integer menu option selected by the user.
  */
 fun mainMenu(currentUser: User): Int {
-    print(""" 
+    print(
+        """ 
         > ----------------------------------
         > CUBE TIMER APP
         > ----------------------------------
@@ -46,7 +47,8 @@ fun mainMenu(currentUser: User): Int {
         > ----------------------------------
         > 0) Sign Out                 
         > ----------------------------------
-        > """.trimMargin(">"))
+        > """.trimMargin(">"),
+    )
     return readNextInt("==>> ")
 }
 
@@ -63,18 +65,29 @@ fun runMainMenu(currentUser: User) {
         input = mainMenu(currentUser)
         when (input) {
             1 -> runTimerMenu(currentUser)
+
             20 -> runViewUserByIdPrompt(currentUser)
+
             21 -> runViewUserByUsernamePrompt(currentUser)
+
             22 -> runViewAllUsersMenu(currentUser)
+
             30 -> runVerifyPasscode(currentUser, 1)
+
             31 -> runVerifyPasscode(currentUser, 2)
+
             32 -> runVerifyPasscode(currentUser, 3)
+
             33 -> runVerifyPasscode(currentUser, 4)
-            //40 -> runVerifyPasscode(currentUser, 5)
-            //41 -> runVerifyPasscode(currentUser, 6)
+
+            // 40 -> runVerifyPasscode(currentUser, 5)
+            // 41 -> runVerifyPasscode(currentUser, 6)
             60 -> save()
+
             61 -> load()
+
             0 -> signOut(currentUser)
+
             else -> println("Invalid Option")
         }
     } while (input != 0)

@@ -9,7 +9,9 @@ import persistence.Serializer
  *
  * @param serializerType The [Serializer] implementation used to persist and retrieve user data.
  */
-class UserService(serializerType: Serializer) {
+class UserService(
+    serializerType: Serializer,
+) {
     private var users = ArrayList<User>()
     private var serializer: Serializer = serializerType
     private var lastId = 0
@@ -33,7 +35,7 @@ class UserService(serializerType: Serializer) {
     /**
      * Persists the current in-memory [users] list to storage using the configured [serializer].
      */
-    //@Throws(Exception::class)
+    // @Throws(Exception::class)
     fun store() {
         serializer.write(users)
     }
@@ -46,18 +48,23 @@ class UserService(serializerType: Serializer) {
      * @param country The user's country of residence.
      * @return `true` if the user was successfully created and added, or `false` if the [username] already exists.
      */
-    fun addUser(username: String, passcode: Int, country: String): Boolean {
+    fun addUser(
+        username: String,
+        passcode: Int,
+        country: String,
+    ): Boolean {
         if (findUserByUsername(username) != null) {
             return false
         }
 
-        val newUser = User(
-            id = getId(),
-            username = username,
-            passcode = passcode,
-            country = country,
-            isActive = true
-        )
+        val newUser =
+            User(
+                id = getId(),
+                username = username,
+                passcode = passcode,
+                country = country,
+                isActive = true,
+            )
 
         users.add(newUser)
         return true
@@ -68,9 +75,7 @@ class UserService(serializerType: Serializer) {
      *
      * @return A read-only [List] of [User] objects.
      */
-    fun getUsers(): List<User> {
-        return users
-    }
+    fun getUsers(): List<User> = users
 
     /**
      * Searches for a user matching the specified unique identifier.
@@ -78,9 +83,7 @@ class UserService(serializerType: Serializer) {
      * @param id The unique integer identifier of the user to find.
      * @return The matching [User] if found, or `null` if no user matches [id].
      */
-    fun findUserById(id: Int): User? {
-        return users.find { it.id == id }
-    }
+    fun findUserById(id: Int): User? = users.find { it.id == id }
 
     /**
      * Searches for a user matching the specified username.
@@ -88,7 +91,5 @@ class UserService(serializerType: Serializer) {
      * @param username The username of the user to find.
      * @return The matching [User] if found, or `null` if no user matches [username].
      */
-    fun findUserByUsername(username: String): User? {
-        return users.find { it.username == username }
-    }
+    fun findUserByUsername(username: String): User? = users.find { it.username == username }
 }

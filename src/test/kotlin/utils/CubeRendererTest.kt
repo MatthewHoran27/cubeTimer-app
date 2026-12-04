@@ -1,7 +1,8 @@
 package utils
 
 import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -13,18 +14,62 @@ class CubeRendererTest {
     private lateinit var outputStream: ByteArrayOutputStream
 
     private val moves2x2 = listOf("R", "R'", "R2", "U", "U'", "U2", "F", "F'", "F2")
-    private val moves3x3 = listOf(
-        "R", "R'", "R2", "L", "L'", "L2",
-        "F", "F'", "F2", "B", "B'", "B2",
-        "U", "U'", "U2", "D", "D'", "D2"
-    )
-    private val moves4x4 = moves3x3 + listOf(
-        "Rw", "Rw'", "Rw2", "Fw", "Fw'", "Fw2", "Uw", "Uw'", "Uw2"
-    )
-    private val moves6x6 = moves4x4 + listOf(
-        "Lw", "Lw'", "Lw2", "Bw", "Bw'", "Bw2", "Dw", "Dw'", "Dw2",
-        "3Rw", "3Rw'", "3Rw2", "3Fw", "3Fw'", "3Fw2", "3Uw", "3Uw'", "3Uw2"
-    )
+    private val moves3x3 =
+        listOf(
+            "R",
+            "R'",
+            "R2",
+            "L",
+            "L'",
+            "L2",
+            "F",
+            "F'",
+            "F2",
+            "B",
+            "B'",
+            "B2",
+            "U",
+            "U'",
+            "U2",
+            "D",
+            "D'",
+            "D2",
+        )
+    private val moves4x4 =
+        moves3x3 +
+            listOf(
+                "Rw",
+                "Rw'",
+                "Rw2",
+                "Fw",
+                "Fw'",
+                "Fw2",
+                "Uw",
+                "Uw'",
+                "Uw2",
+            )
+    private val moves6x6 =
+        moves4x4 +
+            listOf(
+                "Lw",
+                "Lw'",
+                "Lw2",
+                "Bw",
+                "Bw'",
+                "Bw2",
+                "Dw",
+                "Dw'",
+                "Dw2",
+                "3Rw",
+                "3Rw'",
+                "3Rw2",
+                "3Fw",
+                "3Fw'",
+                "3Fw2",
+                "3Uw",
+                "3Uw'",
+                "3Uw2",
+            )
 
     @BeforeEach
     fun setUp() {
@@ -52,11 +97,11 @@ class CubeRendererTest {
         val ansiToColor = FaceColor.entries.associateBy { it.ansiBg }
         val ansiRegex = Regex("\u001B\\[48;2;\\d+;\\d+;\\d+m")
 
-        fun parseColors(line: String): List<FaceColor> {
-            return ansiRegex.findAll(line)
+        fun parseColors(line: String): List<FaceColor> =
+            ansiRegex
+                .findAll(line)
                 .map { ansiToColor[it.value] ?: error("Unknown ANSI color: ${it.value}") }
                 .toList()
-        }
 
         val uFace = (0 until size).map { r -> parseColors(lines[r]) }
         val middleRows = (size until size * 2).map { r -> parseColors(lines[r]).chunked(size) }
@@ -72,11 +117,14 @@ class CubeRendererTest {
             "F" to fFace,
             "R" to rFace,
             "B" to bFace,
-            "D" to dFace
+            "D" to dFace,
         )
     }
 
-    private fun assertFaceSolidColor(face: List<List<FaceColor>>, expected: FaceColor) {
+    private fun assertFaceSolidColor(
+        face: List<List<FaceColor>>,
+        expected: FaceColor,
+    ) {
         face.forEach { row ->
             assertTrue(row.all { it == expected }, "Expected entire face to be $expected, but got $face")
         }
@@ -261,7 +309,7 @@ class CubeRendererTest {
             // Columns 0 and 1 of U remain White; columns 2 and 3 become Green
             assertEquals(
                 listOf(FaceColor.W, FaceColor.W, FaceColor.G, FaceColor.G),
-                state.getValue("U")[0]
+                state.getValue("U")[0],
             )
             // L face remains untouched
             assertFaceSolidColor(state.getValue("L"), FaceColor.O)
@@ -276,7 +324,7 @@ class CubeRendererTest {
             // First 3 columns of U remain White; last 3 columns become Green
             assertEquals(
                 listOf(FaceColor.W, FaceColor.W, FaceColor.W, FaceColor.G, FaceColor.G, FaceColor.G),
-                state.getValue("U")[0]
+                state.getValue("U")[0],
             )
             assertFaceSolidColor(state.getValue("L"), FaceColor.O)
         }

@@ -9,7 +9,9 @@ import persistence.Serializer
  *
  * @param serializerType The [Serializer] implementation used to read persisted event data.
  */
-class EventService(serializerType: Serializer) {
+class EventService(
+    serializerType: Serializer,
+) {
     private var events = ArrayList<Event>()
     private var serializer: Serializer = serializerType
 
@@ -27,9 +29,7 @@ class EventService(serializerType: Serializer) {
      *
      * @return A read-only [List] of [Event] objects.
      */
-    fun getEvents(): List<Event> {
-        return events
-    }
+    fun getEvents(): List<Event> = events
 
     /**
      * Searches for an event matching the specified unique identifier.
@@ -37,7 +37,5 @@ class EventService(serializerType: Serializer) {
      * @param id The unique identifier of the event to find.
      * @return The matching [Event] if found, or `null` if no event matches [id].
      */
-    fun findEventById(id: String): Event? {
-        return events.find { it.id == id }
-    }
+    fun findEventById(id: String): Event? = events.find { it.id == id }
 }
