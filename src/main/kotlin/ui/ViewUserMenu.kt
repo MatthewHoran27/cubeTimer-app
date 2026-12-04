@@ -5,6 +5,14 @@ import utils.readNextLine
 import userService
 import utils.readNextInt
 
+/**
+ * Prompts the user to enter a numeric user ID and looks up the corresponding [User].
+ *
+ * Re-prompts if no matching user is found; otherwise launches [runViewUserMenu] to display
+ * the located user's profile.
+ *
+ * @param currentUser The currently authenticated [User] session.
+ */
 fun runViewUserByIdPrompt(currentUser: User) {
     val userId = readNextLine("Enter user ID: ")
     val user = userService.findUserById(userId.toInt())
@@ -17,6 +25,14 @@ fun runViewUserByIdPrompt(currentUser: User) {
     runViewUserMenu(user, currentUser)
 }
 
+/**
+ * Prompts the user to enter a username and looks up the corresponding [User].
+ *
+ * Re-prompts if no matching user is found; otherwise launches [runViewUserMenu] to display
+ * the located user's profile.
+ *
+ * @param currentUser The currently authenticated [User] session.
+ */
 fun runViewUserByUsernamePrompt(currentUser: User) {
     val username = readNextLine("Enter username: ")
     val user = userService.findUserByUsername(username)
@@ -29,6 +45,13 @@ fun runViewUserByUsernamePrompt(currentUser: User) {
     runViewUserMenu(user, currentUser)
 }
 
+/**
+ * Runs the profile view menu loop for a target [user], allowing the [currentUser] to
+ * look up another user by ID or username, list all users, or return to [runMainMenu].
+ *
+ * @param user The [User] whose profile details are currently being displayed.
+ * @param currentUser The currently authenticated [User] session.
+ */
 fun runViewUserMenu(user: User, currentUser: User) {
     var input: Int
     do {
@@ -43,6 +66,13 @@ fun runViewUserMenu(user: User, currentUser: User) {
     } while (input != 0)
 }
 
+/**
+ * Displays the profile details for [user] along with navigation options and reads
+ * the user's menu selection from the console.
+ *
+ * @param user The [User] whose profile information is rendered.
+ * @return The integer menu option selected by the user.
+ */
 fun viewUserMenu(user: User): Int {
     print(""" 
         > ----------------------------------
@@ -60,6 +90,12 @@ fun viewUserMenu(user: User): Int {
     return readNextInt("==>> ")
 }
 
+/**
+ * Runs the all-users directory menu loop for the [currentUser], handling navigation to
+ * individual user lookups or returning to [runMainMenu] when `0` is entered.
+ *
+ * @param currentUser The currently authenticated [User] session.
+ */
 fun runViewAllUsersMenu(currentUser: User) {
     var input: Int
     do {
@@ -74,6 +110,14 @@ fun runViewAllUsersMenu(currentUser: User) {
 
 }
 
+/**
+ * Displays a summary list of all registered users retrieved via [getUsers], prints navigation
+ * options, and reads the user's menu selection.
+ *
+ * @param getUsers A supplier function returning the list of [User] records to display;
+ * defaults to `userService::getUsers`.
+ * @return The integer menu option selected by the user.
+ */
 fun viewAllUsersMenu(getUsers: () -> List<User> = userService::getUsers): Int {
     val allUsers = getUsers()
     println("----------------------------------")

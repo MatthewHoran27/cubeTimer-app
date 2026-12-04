@@ -5,6 +5,11 @@ import userService
 import utils.readNextInt
 import utils.readNextLine
 
+/**
+ * Displays the application's login menu options to the console and reads the user's selection.
+ *
+ * @return The integer menu option chosen by the user.
+ */
 fun loginMenu(): Int {
     print(""" 
         > ----------------------------------
@@ -20,6 +25,10 @@ fun loginMenu(): Int {
     return readNextInt("==>> ")
 }
 
+/**
+ * Runs the main login menu loop, routing user selections to sign-in, sign-up,
+ * or application exit until `0` is entered.
+ */
 fun runLoginMenu() {
     var input: Int
     do {
@@ -33,6 +42,12 @@ fun runLoginMenu() {
     } while (input != 0)
 }
 
+/**
+ * Prompts the user for credentials and authenticates them against registered accounts.
+ *
+ * On successful authentication, transitions to [runMainMenu] with the authenticated [User].
+ * If authentication fails, offers the option to retry or return to the login menu.
+ */
 fun signIn() {
     while (true) {
         val username = readNextLine("Enter Your Username: ")
@@ -51,6 +66,12 @@ fun signIn() {
     }
 }
 
+/**
+ * Guides a new user through account registration by validating username uniqueness,
+ * confirming passcode entry, and collecting country information.
+ *
+ * Upon successful registration, automatically signs the new [User] in and launches [runMainMenu].
+ */
 fun signUp() {
     val username = readNextLine("Enter Your Username: ")
 
@@ -91,6 +112,11 @@ fun signUp() {
     }
 }
 
+/**
+ * Logs out the [currentUser] and returns control to [runLoginMenu].
+ *
+ * @param currentUser The currently authenticated [User] session being terminated.
+ */
 fun signOut(currentUser: User) {
     println("Logging out ${currentUser.username}...")
     runLoginMenu()

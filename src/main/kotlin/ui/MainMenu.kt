@@ -6,6 +6,13 @@ import save
 import utils.readNextInt
 import utils.runVerifyPasscode
 
+/**
+ * Displays the main application menu options for the currently authenticated [currentUser]
+ * and reads their menu selection from the console.
+ *
+ * @param currentUser The currently logged-in [User] whose username is displayed in the menu header.
+ * @return The integer menu option selected by the user.
+ */
 fun mainMenu(currentUser: User): Int {
     print(""" 
         > ----------------------------------
@@ -43,6 +50,13 @@ fun mainMenu(currentUser: User): Int {
     return readNextInt("==>> ")
 }
 
+/**
+ * Runs the main menu loop for the authenticated [currentUser], dispatching selections
+ * to timer workflows, user lookups, passcode-protected account updates, persistence operations,
+ * or sign-out until `0` is entered.
+ *
+ * @param currentUser The currently logged-in [User] session.
+ */
 fun runMainMenu(currentUser: User) {
     var input: Int
     do {

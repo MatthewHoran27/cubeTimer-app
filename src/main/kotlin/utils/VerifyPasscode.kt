@@ -6,6 +6,17 @@ import ui.runUpdatePasscodeMenu
 import ui.runUpdateRetirementMenu
 import ui.runUpdateUsernameMenu
 
+/**
+ * Prompts the [currentUser] to verify their numeric passcode before executing a protected
+ * account action identified by [input].
+ *
+ * Re-prompts recursively if the entered passcode does not match [User.passcode]; upon
+ * successful verification, routes to the corresponding update menu (`1` for username,
+ * `2` for passcode, `3` for country, `4` for retirement status).
+ *
+ * @param currentUser The authenticated [User] whose passcode is being verified.
+ * @param input The action code specifying which protected menu to launch after verification.
+ */
 fun runVerifyPasscode(currentUser: User, input: Int) {
     val passcode = readNextInt("Enter passcode: ")
 
