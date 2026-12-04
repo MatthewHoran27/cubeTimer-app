@@ -5,14 +5,18 @@ A Kotlin console application for speedcubing enthusiasts to time solves, generat
 ## Features
 
 - **Speedcubing Timer & Scramble Tools**
-    - Interactive console solve timer.
-    - Standard Rubik's Cube scramble generator.
-    - Console-based draw scramble visualization to verify cube state before solving.
+  - Interactive console solve timer.
+  - Standard Rubik's Cube scramble generator.
+  - Console-based draw scramble visualization to verify cube state before solving.
+- **Leaderboards & Sorting**
+  - Filter records dynamically by WCA/puzzle event (`2x2`, `3x3`, etc.).
+  - View personal top 50 solves, global top 50 solves across all users, and top 50 event leaderboards (ranked by each user's personal best).
+  - Sort any solve list by **Fastest**, **Slowest**, **Newest**, or **Oldest**.
 - **User Profile Management**
-    - Create and view cuber profiles (search by ID, search by username, or list all users).
-    - Update user credentials and profile details, including username, passcode, country, and retirement status.
+  - Create and view cuber profiles (search by ID, search by username, or list all users).
+  - Update user credentials and profile details, including username, passcode, country, and retirement status.
 - **Data Persistence**
-    - Automatic serialization and deserialization of user profiles and records to JSON files via Jackson.
+  - Automatic serialization and deserialization of user profiles and records to JSON files via Jackson.
 
 ## Tech Stack
 
