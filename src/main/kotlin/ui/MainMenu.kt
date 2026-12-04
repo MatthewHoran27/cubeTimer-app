@@ -4,6 +4,7 @@ import load
 import model.User
 import save
 import utils.readNextInt
+import utils.runVerifyPasscode
 
 fun mainMenu(currentUser: User): Int {
     print(""" 
@@ -51,10 +52,12 @@ fun runMainMenu(currentUser: User) {
             20 -> runViewUserByIdPrompt(currentUser)
             21 -> runViewUserByUsernamePrompt(currentUser)
             22 -> runViewAllUsersMenu(currentUser)
-            30 -> runVerifyPassword(currentUser, 1)
-            31 -> runVerifyPassword(currentUser, 2)
-            32 -> runVerifyPassword(currentUser, 3)
-            33 -> runVerifyPassword(currentUser, 4)
+            30 -> runVerifyPasscode(currentUser, 1)
+            31 -> runVerifyPasscode(currentUser, 2)
+            32 -> runVerifyPasscode(currentUser, 3)
+            33 -> runVerifyPasscode(currentUser, 4)
+            //40 -> runVerifyPasscode(currentUser, 5)
+            //41 -> runVerifyPasscode(currentUser, 6)
             60 -> save()
             61 -> load()
             0 -> signOut(currentUser)

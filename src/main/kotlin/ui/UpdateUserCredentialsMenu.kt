@@ -6,25 +6,6 @@ import utils.readNextChar
 import utils.readNextInt
 import utils.readNextLine
 
-fun runVerifyPassword(currentUser: User, input: Int) {
-    val passcode = readNextInt("Enter passcode: ")
-
-    if(currentUser.passcode == passcode) {
-        when (input) {
-            1 -> runUpdateUsernameMenu(currentUser)
-            2 -> runUpdatePasscodeMenu(currentUser)
-            3 -> runUpdateCountryMenu(currentUser)
-            4 -> runUpdateRetirementMenu(currentUser)
-            else -> println("Invalid Option")
-        }
-    }
-
-    if(currentUser.passcode != passcode) {
-        println("Passcode does not match")
-        runVerifyPassword(currentUser, input)
-    }
-}
-
 fun runUpdateUsernameMenu(currentUser: User) {
     val username = readNextLine("Enter New Username: ")
 
