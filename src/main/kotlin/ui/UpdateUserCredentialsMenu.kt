@@ -12,16 +12,19 @@ fun runUpdateUsernameMenu(currentUser: User) {
     if (username.isBlank()) {
         println("Username cannot be empty.")
         runUpdateUsernameMenu(currentUser)
+        return
     }
 
     if (userService.findUserByUsername(username) != null) {
         println("Username is already taken. Please choose another.")
         runUpdateUsernameMenu(currentUser)
+        return
     }
 
     if (username == currentUser.username) {
         println("Username cannot be same as current username.")
         runUpdateUsernameMenu(currentUser)
+        return
     }
 
     println("Updating username...")
@@ -38,12 +41,14 @@ fun runUpdatePasscodeMenu(currentUser: User) {
         if (passcode == currentUser.passcode) {
             println("Passcode cannot be same as current passcode.")
             runUpdatePasscodeMenu(currentUser)
+            return
         }
 
         println("Updating passcode...")
         currentUser.passcode = passcode
         println("Username updated")
         runMainMenu(currentUser)
+        return
     }
 
     println("Passcode could not be confirmed.")
@@ -56,11 +61,13 @@ fun runUpdateCountryMenu(currentUser: User) {
     if (country.isBlank()) {
         println("Country cannot be empty.")
         runUpdateCountryMenu(currentUser)
+        return
     }
 
     if (country == currentUser.country) {
         println("Country cannot be same as current country.")
         runUpdateCountryMenu(currentUser)
+        return
     }
 
     println("Updating country...")
