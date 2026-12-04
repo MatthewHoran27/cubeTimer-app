@@ -5,9 +5,9 @@ import model.Event
 import model.Solve
 import model.User
 import solveService
+import userService
 import utils.formatCubeTime
 import utils.readNextInt
-import userService
 
 /**
  * Displays a numbered menu of all available events from [eventService] and reads
@@ -24,18 +24,23 @@ fun selectEventMenu(): Event? {
     }
 
     while (true) {
-        println("""
+        println(
+            """
             > ----------------------------------
             > SELECT EVENT
-            > ----------------------------------""".trimMargin(">"))
+            > ----------------------------------
+            """.trimMargin(">"),
+        )
         events.forEachIndexed { index, event ->
             println(" ${index + 1}) ${event.id}")
         }
-        print("""
+        print(
+            """
             > ----------------------------------
             > 0) Exit
             > ----------------------------------
-            > """.trimMargin(">"))
+            > """.trimMargin(">"),
+        )
 
         val choice = readNextInt("==>> ")
         when {
@@ -43,8 +48,14 @@ fun selectEventMenu(): Event? {
                 println("Returning to Main Menu...")
                 return null
             }
-            choice in 1..events.size -> return events[choice - 1]
-            else -> println("Invalid Option")
+
+            choice in 1..events.size -> {
+                return events[choice - 1]
+            }
+
+            else -> {
+                println("Invalid Option")
+            }
         }
     }
 }
@@ -57,7 +68,8 @@ fun selectEventMenu(): Event? {
  * @return The integer menu option selected by the user (`1`–`4` for sort orders, `0` to exit).
  */
 fun solveSortMenu(title: String): Int {
-    print("""
+    print(
+        """
         > ----------------------------------
         > $title
         > ----------------------------------
@@ -68,7 +80,8 @@ fun solveSortMenu(title: String): Int {
         > ----------------------------------
         > 0) Exit
         > ----------------------------------
-        > """.trimMargin(">"))
+        > """.trimMargin(">"),
+    )
     return readNextInt("==>> ")
 }
 
@@ -79,20 +92,36 @@ fun solveSortMenu(title: String): Int {
  * @param sortOption The selected sort mode (`1` = Fastest, `2` = Slowest, `3` = Newest, `4` = Oldest).
  * @return The sorted and capped [List] of [Solve] objects, or `null` if [sortOption] is `0` or invalid.
  */
-private fun sortSolves(solves: List<Solve>, sortOption: Int): List<Solve>? =
+private fun sortSolves(
+    solves: List<Solve>,
+    sortOption: Int,
+): List<Solve>? =
     when (sortOption) {
-        1 -> solves.sortedBy { it.time }.take(50)
-        2 -> solves.sortedByDescending { it.time }.take(50)
-        3 -> solves
-            .sortedWith(compareByDescending<Solve> { it.dateCompleted }.thenByDescending { it.id })
-            .take(50)
-        4 -> solves
-            .sortedWith(compareBy<Solve> { it.dateCompleted }.thenBy { it.id })
-            .take(50)
+        1 -> {
+            solves.sortedBy { it.time }.take(50)
+        }
+
+        2 -> {
+            solves.sortedByDescending { it.time }.take(50)
+        }
+
+        3 -> {
+            solves
+                .sortedWith(compareByDescending<Solve> { it.dateCompleted }.thenByDescending { it.id })
+                .take(50)
+        }
+
+        4 -> {
+            solves
+                .sortedWith(compareBy<Solve> { it.dateCompleted }.thenBy { it.id })
+                .take(50)
+        }
+
         0 -> {
             println("Returning to Main Menu...")
             null
         }
+
         else -> {
             println("Invalid Option")
             null
@@ -110,8 +139,10 @@ fun runViewTop50OwnSolvesMenu(currentUser: User) {
     val selectedEvent = selectEventMenu() ?: return
     val eventRef = selectedEvent.id
 
-    val userEventSolves = solveService.getSolves()
-        .filter { it.userRef == currentUser.id && it.eventRef.equals(eventRef, ignoreCase = true) }
+    val userEventSolves =
+        solveService
+            .getSolves()
+            .filter { it.userRef == currentUser.id && it.eventRef.equals(eventRef, ignoreCase = true) }
 
     if (userEventSolves.isEmpty()) {
         println("No solves recorded for ${currentUser.username} in $eventRef.")
@@ -124,10 +155,13 @@ fun runViewTop50OwnSolvesMenu(currentUser: User) {
         val sortedSolves = sortSolves(userEventSolves, input)
 
         if (sortedSolves != null) {
-            println("""
+            println(
+                """
                 > ----------------------------------
                 > OWN SOLVES ($eventRef - Showing ${sortedSolves.size})
-                > ----------------------------------""".trimMargin(">"))
+                > ----------------------------------
+                """.trimMargin(">"),
+            )
             sortedSolves.forEachIndexed { index, solve ->
                 val formattedTime = formatCubeTime((solve.time * 1_000_000_000).toLong())
                 println(" ${index + 1}) $formattedTime | Date: ${solve.dateCompleted} | Scramble: ${solve.scramble}")
@@ -146,8 +180,10 @@ fun runViewTop50AllSolvesMenu() {
     val selectedEvent = selectEventMenu() ?: return
     val eventRef = selectedEvent.id
 
-    val eventSolves = solveService.getSolves()
-        .filter { it.eventRef.equals(eventRef, ignoreCase = true) }
+    val eventSolves =
+        solveService
+            .getSolves()
+            .filter { it.eventRef.equals(eventRef, ignoreCase = true) }
 
     if (eventSolves.isEmpty()) {
         println("No solves recorded for $eventRef.")
@@ -160,16 +196,21 @@ fun runViewTop50AllSolvesMenu() {
         val sortedSolves = sortSolves(eventSolves, input)
 
         if (sortedSolves != null) {
-            println("""
+            println(
+                """
                 > ----------------------------------
                 > ALL SOLVES ($eventRef - Showing ${sortedSolves.size})
-                > ----------------------------------""".trimMargin(">"))
+                > ----------------------------------
+                """.trimMargin(">"),
+            )
             sortedSolves.forEachIndexed { index, solve ->
                 val user = userService.findUserById(solve.userRef)
                 val username = user?.username ?: "Unknown User"
                 val country = user?.country ?: "N/A"
                 val formattedTime = formatCubeTime((solve.time * 1_000_000_000).toLong())
-                println(" ${index + 1}) $formattedTime | $username ($country) | Date: ${solve.dateCompleted} | Scramble: ${solve.scramble}")
+                println(
+                    " ${index + 1}) $formattedTime | $username ($country) | Date: ${solve.dateCompleted} | Scramble: ${solve.scramble}",
+                )
             }
             println(" ----------------------------------")
         }
@@ -185,12 +226,14 @@ fun runViewSolveLeaderboardMenu() {
     val selectedEvent = selectEventMenu() ?: return
     val eventRef = selectedEvent.id
 
-    val personalBests = solveService.getSolves()
-        .filter { it.eventRef.equals(eventRef, ignoreCase = true) }
-        .groupBy { it.userRef }
-        .mapNotNull { (_, userSolves) -> userSolves.minByOrNull { it.time } }
-        .sortedBy { it.time }
-        .take(50)
+    val personalBests =
+        solveService
+            .getSolves()
+            .filter { it.eventRef.equals(eventRef, ignoreCase = true) }
+            .groupBy { it.userRef }
+            .mapNotNull { (_, userSolves) -> userSolves.minByOrNull { it.time } }
+            .sortedBy { it.time }
+            .take(50)
 
     if (personalBests.isEmpty()) {
         println("No solves recorded for $eventRef leaderboard.")
@@ -203,10 +246,13 @@ fun runViewSolveLeaderboardMenu() {
         val sortedLeaderboard = sortSolves(personalBests, input)
 
         if (sortedLeaderboard != null) {
-            println("""
+            println(
+                """
                 > ----------------------------------
                 > $eventRef LEADERBOARD (Showing ${sortedLeaderboard.size})
-                > ----------------------------------""".trimMargin(">"))
+                > ----------------------------------
+                """.trimMargin(">"),
+            )
             sortedLeaderboard.forEachIndexed { index, bestSolve ->
                 val user = userService.findUserById(bestSolve.userRef)
                 val username = user?.username ?: "Unknown User"
