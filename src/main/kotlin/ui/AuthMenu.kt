@@ -1,6 +1,7 @@
 package ui
 
 import model.User
+import save
 import userService
 import utils.readNextInt
 import utils.readNextLine
@@ -38,10 +39,18 @@ fun runLoginMenu() {
         when (input) {
             1 -> signIn()
             2 -> signUp()
-            0 -> println("Exiting App")
+            0 -> exitApp()
             else -> println("Invalid Option")
         }
     } while (input != 0)
+}
+
+/**
+ * Persists all application data via [save] and displays a shutdown message before exiting the application.
+ */
+fun exitApp() {
+    save()
+    println("Exiting App")
 }
 
 /**
