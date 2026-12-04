@@ -36,7 +36,7 @@ fun runViewUserMenu(user: User, currentUser: User) {
         when (input) {
             1 -> runViewUserByIdPrompt(currentUser)
             2 -> runViewUserByUsernamePrompt(currentUser)
-//            3 -> runViewAllUsersPrompt(currentUser)
+            3 -> runViewAllUsersMenu(currentUser)
             0 -> runMainMenu(currentUser)
             else -> println("Invalid Option")
         }
