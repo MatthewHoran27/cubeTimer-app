@@ -12,11 +12,15 @@ A Kotlin console application for speedcubing enthusiasts to time solves, generat
   - Filter records dynamically by WCA/puzzle event (`2x2`, `3x3`, etc.).
   - View personal top 50 solves, global top 50 solves across all users, and top 50 event leaderboards (ranked by each user's personal best).
   - Sort any solve list by **Fastest**, **Slowest**, **Newest**, or **Oldest**.
-- **User Profile Management**
+- **User Profile Management & Security**
   - Create and view cuber profiles (search by ID, search by username, or list all users).
-  - Update user credentials and profile details, including username, passcode, country, and retirement status.
+  - Passcode-protected account management to update username, passcode, country, and retirement status.
+  - Passcode-verified deletion of individual solves or entire user accounts (with automatic cascading removal of all associated solves).
+- **Daily Activity & Solve Reports**
+  - Personal same-day solve report grouping solves chronologically (`dd/MM/yyyy`) with daily solve counts, best times, averages, and individual solve breakdowns.
+  - System-wide users report summarizing daily activity per user and per WCA event, while also identifying registered users with zero recorded solves.
 - **Data Persistence**
-  - Automatic serialization and deserialization of user profiles and records to JSON files via Jackson.
+  - Serialization and deserialization of user profiles, events, and solve records to JSON files via Jackson.
 
 ## Tech Stack
 
