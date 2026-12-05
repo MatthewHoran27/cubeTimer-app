@@ -2,6 +2,7 @@ package ui
 
 import model.User
 import solveService
+import userService
 import utils.formatCubeTime
 import utils.readNextInt
 
@@ -56,6 +57,48 @@ fun runDeleteSolveMenu(currentUser: User) {
             } else {
                 println("Failed to delete solve.")
             }
+        }
+
+        else -> {
+            println("Invalid Option")
+        }
+    }
+}
+
+/**
+ * Prompts [currentUser] to confirm permanent deletion of their account and all
+ * associated solve records, then signs out to the login menu if deleted.
+ *
+ * @param currentUser The currently authenticated [User].
+ */
+fun runDeleteAccountMenu(currentUser: User) {
+    print(
+        """
+        > ----------------------------------
+        > DELETE ACCOUNT (${currentUser.username})
+        > ----------------------------------
+        > Are you sure? This will permanently
+        > delete your profile and all solves.
+        > ----------------------------------
+        > 1) Confirm Delete Account
+        > 0) Cancel
+        > ----------------------------------
+        > """.trimMargin(">"),
+    )
+
+    when (readNextInt("==>> ")) {
+        1 -> {
+            val removedSolves = solveService.deleteSolvesByUser(currentUser.id)
+            if (userService.deleteUser(currentUser.id)) {
+                println("Account '${currentUser.username}' and $removedSolves solve(s) deleted.")
+                runLoginMenu()
+            } else {
+                println("Failed to delete account.")
+            }
+        }
+
+        0 -> {
+            println("Account deletion cancelled.")
         }
 
         else -> {

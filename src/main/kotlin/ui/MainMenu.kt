@@ -37,7 +37,7 @@ fun mainMenu(currentUser: User): Int {
         > 33) Update retirement            
         > ----------------------------------
         > 40) Delete solve                      
-        > 41) Delete account                    (WIP)
+        > 41) Delete account                   
         > ----------------------------------
         > 50) Solves report                     (WIP)
         > 51) Users report                      (WIP)
@@ -65,37 +65,21 @@ fun runMainMenu(currentUser: User) {
         input = mainMenu(currentUser)
         when (input) {
             1 -> runTimerMenu(currentUser)
-
             10 -> runViewTop50OwnSolvesMenu(currentUser)
-
             11 -> runViewTop50AllSolvesMenu()
-
             12 -> runViewSolveLeaderboardMenu()
-
             20 -> runViewUserByIdPrompt(currentUser)
-
             21 -> runViewUserByUsernamePrompt(currentUser)
-
             22 -> runViewAllUsersMenu(currentUser)
-
             30 -> runVerifyPasscode(currentUser, 1)
-
             31 -> runVerifyPasscode(currentUser, 2)
-
             32 -> runVerifyPasscode(currentUser, 3)
-
             33 -> runVerifyPasscode(currentUser, 4)
-
             40 -> runVerifyPasscode(currentUser, 5)
-
-            // 41 -> runVerifyPasscode(currentUser, 6)
-
+            41 -> runVerifyPasscode(currentUser, 6)
             60 -> save()
-
             61 -> load()
-
             0 -> signOut(currentUser)
-
             else -> println("Invalid Option")
         }
     } while (input != 0)

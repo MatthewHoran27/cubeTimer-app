@@ -93,4 +93,12 @@ class UserService(
      * @return The matching [User] if found, or `null` if no user matches [username].
      */
     fun findUserByUsername(username: String): User? = users.find { it.username == username }
+
+    /**
+     * Removes the user matching the specified [id] from the in-memory collection.
+     *
+     * @param id The unique identifier of the [User] to delete.
+     * @return `true` if the user was found and removed, or `false` otherwise.
+     */
+    fun deleteUser(id: Int): Boolean = users.removeIf { it.id == id }
 }
