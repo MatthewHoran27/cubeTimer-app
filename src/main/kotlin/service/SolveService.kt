@@ -120,4 +120,16 @@ class SolveService(
      * @return `true` if a matching solve was found and removed, or `false` otherwise.
      */
     fun deleteSolve(id: Int): Boolean = solves.removeIf { it.id == id }
+
+    /**
+     * Removes all solves belonging to the user identified by [userRef].
+     *
+     * @param userRef The unique identifier of the [model.User] whose solves should be removed.
+     * @return The number of solves removed.
+     */
+    fun deleteSolvesByUser(userRef: Int): Int {
+        val initialSize = solves.size
+        solves.removeIf { it.userRef == userRef }
+        return initialSize - solves.size
+    }
 }
