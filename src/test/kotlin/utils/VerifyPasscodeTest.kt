@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
+import solveService
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.PrintStream
@@ -109,10 +110,23 @@ class VerifyPasscodeTest {
         }
 
         @Test
-        fun `unhandled option prints Invalid Option when passcode matches`() {
+        fun `option 5 routes to delete solve menu when passcode matches`() {
+            solveService.getSolves().filter { it.userRef == user.id }.forEach {
+                solveService.deleteSolve(it.id)
+            }
             provideInput("1234\n")
 
             runVerifyPasscode(user, 5)
+            val output = outputStream.toString()
+
+            assertTrue(output.contains("No solves recorded for ${user.username}."))
+        }
+
+        @Test
+        fun `unhandled option prints Invalid Option when passcode matches`() {
+            provideInput("1234\n")
+
+            runVerifyPasscode(user, 99)
             val output = outputStream.toString()
 
             assertTrue(output.contains("Invalid Option"))
