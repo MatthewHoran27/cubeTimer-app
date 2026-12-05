@@ -39,8 +39,8 @@ fun mainMenu(currentUser: User): Int {
         > 40) Delete solve                      
         > 41) Delete account                   
         > ----------------------------------
-        > 50) Solves report                     (WIP)
-        > 51) Users report                      (WIP)
+        > 50) Solves report                    
+        > 51) Users report                      
         > ----------------------------------
         > 60) Save                    
         > 61) Load                    
@@ -77,6 +77,8 @@ fun runMainMenu(currentUser: User) {
             33 -> runVerifyPasscode(currentUser, 4)
             40 -> runVerifyPasscode(currentUser, 5)
             41 -> runVerifyPasscode(currentUser, 6)
+            50 -> runOwnSameDaySolvesReport(currentUser)
+            51 -> runUsersReport()
             60 -> save()
             61 -> load()
             0 -> signOut(currentUser)
