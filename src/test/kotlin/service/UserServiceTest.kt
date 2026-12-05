@@ -187,4 +187,27 @@ class UserServiceTest {
             assertEquals(storingUsers.findUserById(2), loadedUsers.findUserById(2))
         }
     }
+
+    @Nested
+    inner class DeleteUsers {
+        @Test
+        fun `deleteUser returns false when service is empty`() {
+            assertFalse(emptyUserService.deleteUser(0))
+        }
+
+        @Test
+        fun `deleteUser returns false when id does not exist in populated service`() {
+            assertFalse(populatedUserService.deleteUser(99))
+            assertEquals(3, populatedUserService.getUsers().size)
+        }
+
+        @Test
+        fun `deleteUser removes matching user and returns true`() {
+            assertTrue(populatedUserService.deleteUser(1))
+            assertEquals(2, populatedUserService.getUsers().size)
+            assertNull(populatedUserService.findUserById(1))
+            assertNotNull(populatedUserService.findUserById(0))
+            assertNotNull(populatedUserService.findUserById(2))
+        }
+    }
 }

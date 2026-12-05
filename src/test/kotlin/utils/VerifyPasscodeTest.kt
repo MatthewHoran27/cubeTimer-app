@@ -123,6 +123,18 @@ class VerifyPasscodeTest {
         }
 
         @Test
+        fun `option 6 routes to delete account menu when passcode matches`() {
+            // 1234 (passcode) -> 0 (cancel account deletion so it exits cleanly)
+            provideInput("1234\n0\n")
+
+            runVerifyPasscode(user, 6)
+            val output = outputStream.toString()
+
+            assertTrue(output.contains("DELETE ACCOUNT (${user.username})"))
+            assertTrue(output.contains("Account deletion cancelled."))
+        }
+
+        @Test
         fun `unhandled option prints Invalid Option when passcode matches`() {
             provideInput("1234\n")
 

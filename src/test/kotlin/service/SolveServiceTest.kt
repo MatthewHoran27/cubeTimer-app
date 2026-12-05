@@ -4,6 +4,7 @@ import model.Event
 import model.Solve
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
@@ -278,6 +279,53 @@ class SolveServiceTest {
 
             assertEquals(3, loadedSolves.getSolves().size)
             assertEquals(storingSolves.getSolves(), loadedSolves.getSolves())
+        }
+    }
+
+    @Nested
+    inner class DeleteSolveTests {
+        @Test
+        fun `deleteSolve returns false when service is empty`() {
+            assertFalse(emptySolveService.deleteSolve(0))
+        }
+
+        @Test
+        fun `deleteSolve returns false when id does not exist`() {
+            assertFalse(populatedSolveService.deleteSolve(99))
+            assertEquals(4, populatedSolveService.getSolves().size)
+        }
+
+        @Test
+        fun `deleteSolve removes matching solve and returns true`() {
+            assertTrue(populatedSolveService.deleteSolve(1))
+            val remainingSolves = populatedSolveService.getSolves()
+            assertEquals(3, remainingSolves.size)
+            assertFalse(remainingSolves.any { it.id == 1 })
+        }
+    }
+
+    @Nested
+    inner class DeleteSolvesByUserTests {
+        @Test
+        fun `deleteSolvesByUser returns 0 when service is empty`() {
+            assertEquals(0, emptySolveService.deleteSolvesByUser(0))
+        }
+
+        @Test
+        fun `deleteSolvesByUser returns 0 when user has no solves`() {
+            assertEquals(0, populatedSolveService.deleteSolvesByUser(99))
+            assertEquals(4, populatedSolveService.getSolves().size)
+        }
+
+        @Test
+        fun `deleteSolvesByUser removes all solves for matching user and preserves others`() {
+            // userRef 0 has solve1 (id 0) and solve2 (id 1); userRef 1 has solve3 and solve4
+            val removedCount = populatedSolveService.deleteSolvesByUser(0)
+
+            assertEquals(2, removedCount)
+            val remainingSolves = populatedSolveService.getSolves()
+            assertEquals(2, remainingSolves.size)
+            assertTrue(remainingSolves.all { it.userRef == 1 })
         }
     }
 }
