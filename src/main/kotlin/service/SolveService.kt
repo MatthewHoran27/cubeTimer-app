@@ -112,4 +112,12 @@ class SolveService(
         cube.applyScramble(scramble)
         cube.printToConsole()
     }
+
+    /**
+     * Removes the solve matching the given [id] from the in-memory collection.
+     *
+     * @param id The unique identifier of the [Solve] to delete.
+     * @return `true` if a matching solve was found and removed, or `false` otherwise.
+     */
+    fun deleteSolve(id: Int): Boolean = solves.removeIf { it.id == id }
 }

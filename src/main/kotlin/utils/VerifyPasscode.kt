@@ -1,6 +1,7 @@
 package utils
 
 import model.User
+import ui.runDeleteSolveMenu
 import ui.runUpdateCountryMenu
 import ui.runUpdatePasscodeMenu
 import ui.runUpdateRetirementMenu
@@ -11,8 +12,8 @@ import ui.runUpdateUsernameMenu
  * account action identified by [input].
  *
  * Re-prompts recursively if the entered passcode does not match [User.passcode]; upon
- * successful verification, routes to the corresponding update menu (`1` for username,
- * `2` for passcode, `3` for country, `4` for retirement status).
+ * successful verification, routes to the corresponding protected menu (`1` for username,
+ * `2` for passcode, `3` for country, `4` for retirement status, `5` for deleting a solve).
  *
  * @param currentUser The authenticated [User] whose passcode is being verified.
  * @param input The action code specifying which protected menu to launch after verification.
@@ -33,7 +34,8 @@ fun runVerifyPasscode(
 
             4 -> runUpdateRetirementMenu(currentUser)
 
-            // 5 -> runDeleteSolveMenu(currentUser)   (WIP)
+            5 -> runDeleteSolveMenu(currentUser)
+
             // 6 -> runDeleteAccountMenu(currentUser) (WIP)
             else -> println("Invalid Option")
         }
